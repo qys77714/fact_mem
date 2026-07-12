@@ -1,10 +1,10 @@
 # 定义可用的 GPU 和端口
-gpus=(4,5,6,7)
+gpus=(1,2,3,4)
 ports=(7111)
 model_name=gemma-4-26B-A4B-it
 MAX_MODEL_LEN=8192
 GPU_MEM_UTIL=0.9
-MAX_NUM_BATCHED_TOKENS=$((4096 * 16))
+MAX_NUM_BATCHED_TOKENS=$((4096 * 8))
 
 # 循环遍历 GPU 和端口
 for i in ${!gpus[@]}; do

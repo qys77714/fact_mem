@@ -57,7 +57,6 @@ methods:
     fusion_model: ""
     cascade_enabled: false
     deletion_enabled: false
-    topic_aggregation_enabled: false
     condition_sim_threshold: 0.5
     pairwise_sim_threshold: 0.5
 

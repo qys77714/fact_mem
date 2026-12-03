@@ -52,3 +52,6 @@ easy-mem-*.zip
 .cursor/
 .vscode/
 docs/superpowers/
+
+# Internal notes (not uploaded)
+CLAUDE.md

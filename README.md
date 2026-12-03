@@ -177,27 +177,7 @@ replication:
 | `lme_s_golden` (Hybrid Golden) | Golden memory + BM25-dense 混合检索（**主实验**） | `longmemeval_s_hybrid_golden_converted.json` |
 | `lme_m` (Multi) | 多人对话数据 | `longmemeval_m_cleaned_converted.json` |
 
-## 实验状态
-
-### 主实验矩阵（LME-S Hybrid）
-
-实验矩阵：5 filler 等级 × 7 模型 × 3 灌库方法 × 2 token limit（256/512）
-
-| 模型 | 状态 |
-|------|------|
-| `gemma4-26B` | ✅ 完成（N0/N2/N4/N6/N8，全部方法，tl256/512） |
-| `gemma4-e4b` | ✅ 完成（N0/N2/N4/N6/N8，全部方法，tl256/512） |
-| `Qwen3-4B` | ✅ 完成（N0/N2/N4/N6/N8，全部方法，tl256/512） |
-| `Qwen3-8B` | ✅ 完成（N0/N2/N4/N6/N8，全部方法，tl256/512） |
-| `Qwen3-32B` | 🔄 进行中（仅 N0 rd_addall 完成） |
-| `Qwen3.5-4B` | 🔄 进行中（rd_addall N0-N6 完成，其余待跑） |
-| `Qwen3.5-9B` | 🔄 进行中（仅 N0 rd_addall 完成） |
-
-### Oracle 基线
-
-| 模型 | 状态 |
-|------|------|
-| `gemma4-26B` | ✅ 完成（全部 4 方法，tl256） |
+## 方法与数据
 
 ### 方法说明
 

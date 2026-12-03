@@ -392,9 +392,9 @@ def main() -> int:
     parser.add_argument(
         "--relation-backend",
         dest="relation_backend",
-        choices=["llm"],
+        choices=["llm", "startlux"],
         default="llm",
-        help="relation_decision 成对关系判断后端（仅 llm）",
+        help="relation_decision 成对关系判断后端：llm（manager 模型）或 startlux（StartLux-Decision，地址读 STARTLUX_URL）；融合始终用 manager",
     )
     parser.add_argument(
         "--active-relations",

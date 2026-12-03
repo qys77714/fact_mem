@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import json
 import logging
+import os
 import time
+import urllib.request
 from typing import Any, Dict, List, Optional
 
 from memory.base import RetrievedMemory
@@ -26,6 +29,34 @@ from .prompts import (
 logger = logging.getLogger(__name__)
 
 _VALID_RELATIONS = frozenset({"IND", "EQV", "NSO", "OSN", "CON"})
+
+# StartLux-Decision 后端：/v1/systemone choice 问题；标签定义同 script/eval_relation_startlux.py（basic 变体）。
+STARTLUX_DEFAULT_URL = "http://127.0.0.1:8091/v1/systemone"
+STARTLUX_INSTRUCTIONS = "What is the relation between OLD FACT and NEW FACT, two facts about the same user?"
+STARTLUX_CRITERIA = {
+    "IND": "Independent: both facts can be true at once, they are only loosely related, "
+           "they concern different entities or attributes, or there is no strict entailment.",
+    "EQV": "Equivalent: same truth conditions, each fact entails the other; the same thing reworded.",
+    "OSN": "NEW FACT strictly entails OLD FACT: NEW is stronger, narrower or more specific "
+           "about the same entity and attribute.",
+    "NSO": "OLD FACT strictly entails NEW FACT: NEW is weaker, broader or less specific "
+           "about the same entity and attribute.",
+    "CON": "Contradiction: incompatible values for the same single-valued attribute of the same entity "
+           "(residence, employer, favorite X, ...); time-explainable changes also count.",
+}
+
+
+def classify_relation_startlux(old: str, new: str, url: str, timeout: float = 60.0) -> Dict[str, Any]:
+    """调 StartLux /v1/systemone，返回 {"choice": ..., "probabilities": {...}}。"""
+    body = {
+        "state": {"OLD FACT": old, "NEW FACT": new},
+        "questions": {
+            "relation": {"type": "choice", "instructions": STARTLUX_INSTRUCTIONS, "criteria": STARTLUX_CRITERIA}
+        },
+    }
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read())["answers"]["relation"]
 
 
 class LmeCandidateRelationDecisionMemorySystem(LmeCandidateMemorySystemBase):
@@ -70,6 +101,8 @@ class LmeCandidateRelationDecisionMemorySystem(LmeCandidateMemorySystemBase):
         trace_scope_id: Optional[str],
         trace: MemoryTraceLogger,
     ) -> str:
+        if self._relation_backend == "startlux":
+            return self._classify_relation_startlux(m_old_text, m_new, trace_scope_id, trace)
         user_prompt = build_relation_classification_prompt(
             m_old_text,
             m_new,
@@ -110,6 +143,39 @@ class LmeCandidateRelationDecisionMemorySystem(LmeCandidateMemorySystemBase):
             return "IND"
 
         rel = self._parse_relation_label(raw_response)
+        return rel if rel in _VALID_RELATIONS else "IND"
+
+    def _classify_relation_startlux(
+        self,
+        m_old_text: str,
+        m_new: str,
+        trace_scope_id: Optional[str],
+        trace: MemoryTraceLogger,
+    ) -> str:
+        url = os.getenv("STARTLUX_URL") or STARTLUX_DEFAULT_URL
+        messages = [{"role": "user", "content": json.dumps({"OLD FACT": m_old_text, "NEW FACT": m_new}, ensure_ascii=False)}]
+        _t0 = time.perf_counter()
+        try:
+            ans = classify_relation_startlux(m_old_text, m_new, url)
+        except Exception as exc:
+            trace.log_llm_interaction(
+                purpose="lme_candidate_relation_decision_classify_relation",
+                messages=messages,
+                response=None,
+                scope_id=trace_scope_id,
+                metadata={"backend": "startlux", "latency_ms": round((time.perf_counter() - _t0) * 1000.0, 2)},
+                error=str(exc),
+            )
+            logger.warning("StartLux relation classification failed: %s", exc)
+            return "IND"
+        trace.log_llm_interaction(
+            purpose="lme_candidate_relation_decision_classify_relation",
+            messages=messages,
+            response={"relation": ans.get("choice"), "probabilities": ans.get("probabilities")},
+            scope_id=trace_scope_id,
+            metadata={"backend": "startlux", "latency_ms": round((time.perf_counter() - _t0) * 1000.0, 2)},
+        )
+        rel = str(ans.get("choice") or "").strip().upper()
         return rel if rel in _VALID_RELATIONS else "IND"
 
     def _apply_con_weak_updates(

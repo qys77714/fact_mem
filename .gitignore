@@ -43,3 +43,8 @@ config/collab/
 # Data packages for collaborators
 easy-mem-*.zip
 
+
+# Result files (not uploaded)
+/results/
+*.xlsx
+.pytest_cache/

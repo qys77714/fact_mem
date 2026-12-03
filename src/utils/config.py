@@ -161,7 +161,7 @@ class ZepMethodConfig(BaseModel):
 class RelationDecisionMethodConfig(BaseModel):
     enabled: bool = False
     related_top_k: int = 3
-    backend: Literal["llm"] = "llm"
+    backend: Literal["llm", "startlux"] = "llm"
     fusion_model: str = ""
     condition_sim_threshold: float = 0.5
     pairwise_sim_threshold: float = 0.7

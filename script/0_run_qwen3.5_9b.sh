@@ -1,5 +1,5 @@
 # 定义可用的 GPU 和端口
-gpus=(2,3)
+gpus=(1,2)
 ports=(7115)
 model_name=Qwen3.5-9B
 MAX_MODEL_LEN=8192

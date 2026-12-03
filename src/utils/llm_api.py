@@ -53,6 +53,9 @@ def load_api_chat_completion(model_name, async_=False, *args, **kargs):
 	model_name_intern = {
 		"internlm2_5-20b-chat": "internlm2.5-latest"
 	}
+	model_name_answer = {
+		"answer_model": os.getenv("ANSWER_MODEL", "gpt-4o-mini"),
+	}
 
 
 	model_name_vllm = {
@@ -113,6 +116,10 @@ def load_api_chat_completion(model_name, async_=False, *args, **kargs):
 		api_key = _get_required_env("INTERN_API_KEY")
 		base_url = os.getenv("INTERN_BASE_URL", "https://chat.intern-ai.org.cn/api/v1/")
 		model_name = model_name_intern[model_name]
+	elif model_name in list(model_name_answer.keys()):
+		api_key = _get_required_env("ANSWER_API_KEY")
+		base_url = _get_required_env("ANSWER_BASE_URL")
+		model_name = model_name_answer[model_name]
 	else:
 		raise ValueError(f"Unknown model: {model_name}")
 

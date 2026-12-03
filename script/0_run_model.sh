@@ -1,5 +1,5 @@
 # 定义可用的 GPU 和端口
-gpus=(1,2,3,4)
+gpus=(0,1,3,7)
 ports=(7111)
 model_name=gemma-4-26B-A4B-it
 MAX_MODEL_LEN=8196

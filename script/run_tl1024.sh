@@ -1,6 +1,6 @@
 #!/bin/bash
 # gemma4-e4b + Qwen3.5-4B: tl1024 answer+evaluate，串行
-LOG_DIR="/path/to/fact_mem/artifacts/logs/tl1024"
+LOG_DIR="${REPO_ROOT:-$(pwd)}/artifacts/logs/tl1024"
 mkdir -p "$LOG_DIR"
 TS=$(date +%Y%m%d_%H%M%S)
 

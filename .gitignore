@@ -24,7 +24,6 @@ viewer/
 # Large binary / model files
 models/
 relation_classifier/head_best.pt
-uv.lock
 data/preprocessed/lme_s_non_evidence_filler.json
 
 # Tests
@@ -48,3 +47,8 @@ easy-mem-*.zip
 /results/
 *.xlsx
 .pytest_cache/
+
+# Editor / internal tooling
+.cursor/
+.vscode/
+docs/superpowers/

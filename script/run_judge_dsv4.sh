@@ -1,7 +1,7 @@
 #!/bin/bash
 # Qwen3.5-4B (tl256+512+1024) + gemma4-e4b (tl1024) — judge only
 # 全部串行，judge=deepseek-v4-flash
-LOG_DIR="/path/to/fact_mem/artifacts/logs/judge_dsv4"
+LOG_DIR="${REPO_ROOT:-$(pwd)}/artifacts/logs/judge_dsv4"
 mkdir -p "$LOG_DIR"
 TS=$(date +%Y%m%d_%H%M%S)
 

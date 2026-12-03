@@ -93,9 +93,6 @@ def load_api_chat_completion(model_name, async_=False, *args, **kargs):
 			base_url = f"http://localhost:{model_specific_port}/v1/"
 		else:
 			base_url = os.getenv("VLLM_BASE_URL", "http://localhost:8000/v1/")
-	# elif model_name == "qwen3-32b":
-	#     api_key = "mem"
-	#     base_url = "http://x.x.x.x:1146/v1"
 	elif model_name in list(model_name_qwen.keys()):
 		api_key = _get_required_env("DASHSCOPE_API_KEY")
 		base_url = os.getenv("DASHSCOPE_BASE_URL", "https://dashscope.aliyuncs.com/compatible-mode/v1")

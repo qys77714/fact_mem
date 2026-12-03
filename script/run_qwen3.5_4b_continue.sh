@@ -3,7 +3,7 @@
 # Qwen3.5-4B 独立调度: RD(N4,6→N8) → Mem0 → EverMemOS
 # 4B 的 RD N0,2 已完成，当前 N4,6 正在跑（此脚本等待它们完成再继续）
 # ================================================================
-LOG_DIR="/path/to/fact_mem/artifacts/logs/qwen3.5_ingest"
+LOG_DIR="${REPO_ROOT:-$(pwd)}/artifacts/logs/qwen3.5_ingest"
 mkdir -p "$LOG_DIR"
 TS=$(date +%Y%m%d_%H%M%S)
 

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Qwen3.5-4B: answer + evaluate，全部串行
-LOG_DIR="/path/to/fact_mem/artifacts/logs/qwen3.5_ingest"
+LOG_DIR="${REPO_ROOT:-$(pwd)}/artifacts/logs/qwen3.5_ingest"
 mkdir -p "$LOG_DIR"
 TS=$(date +%Y%m%d_%H%M%S)
 

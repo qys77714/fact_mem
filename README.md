@@ -7,7 +7,7 @@
 ### 1. 安装
 
 ```bash
-cd /path/to/fact_memory
+cd /path/to/fact_mem
 uv sync
 source .venv/bin/activate
 ```

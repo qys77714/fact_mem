@@ -68,7 +68,7 @@ class StandardAgent(BaseAgent):
             # 仅用于上下文 token 计数；路径可经 ANSWER_TOKENIZER_PATH 覆盖，
             # 默认指向本地 Qwen3-8B（原硬编码 /mnt/data_oss 在未挂载机器上不可用）。
             tok_path = os.environ.get(
-                "ANSWER_TOKENIZER_PATH", "/path/to/models/Qwen/Qwen3-8B"
+                "ANSWER_TOKENIZER_PATH", "Qwen/Qwen3-8B"
             )
             self.tokenizer = AutoTokenizer.from_pretrained(
                 tok_path,

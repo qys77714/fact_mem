@@ -151,7 +151,7 @@ def load_tokenizer():
     """Load the Qwen3-8B tokenizer used in experiments."""
     from transformers import AutoTokenizer
     tokenizer_path = os.environ.get(
-        "ANSWER_TOKENIZER_PATH", "/path/to/models/Qwen/Qwen3-8B"
+        "ANSWER_TOKENIZER_PATH", "Qwen/Qwen3-8B"
     )
     return AutoTokenizer.from_pretrained(tokenizer_path, trust_remote_code=True)
 

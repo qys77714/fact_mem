@@ -2,7 +2,7 @@
 # ================================================================
 # Qwen3.5-9B 独立调度: 等 RD(N0,2) 完成 → RD(N4,6→N8) → Mem0 → EverMemOS
 # ================================================================
-LOG_DIR="/path/to/fact_mem/artifacts/logs/qwen3.5_ingest"
+LOG_DIR="${REPO_ROOT:-$(pwd)}/artifacts/logs/qwen3.5_ingest"
 mkdir -p "$LOG_DIR"
 TS=$(date +%Y%m%d_%H%M%S)
 

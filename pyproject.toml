@@ -27,10 +27,6 @@ dependencies = [
 ]
 
 [[tool.uv.index]]
-url = "https://pypi.tuna.tsinghua.edu.cn/simple"
-default = true
-
-[[tool.uv.index]]
 # torch cu126 轮子：默认源装到 cu13 与本机驱动 CUDA 12.8 不兼容，固定走此 index
 name = "pytorch-cu126"
 url = "https://download.pytorch.org/whl/cu126"

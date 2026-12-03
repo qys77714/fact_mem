@@ -15,7 +15,7 @@ for i in ${!gpus[@]}; do
     export PPU_SDK="${PPU_SDK:-$CUDA_HOME}"
     export PYTORCH_ALLOC_CONF=expandable_segments:True
     export CUDA_VISIBLE_DEVICES=${gpus[$i]} \
-        && uv run --no-sync vllm serve /path/to/models/${model_name} \
+        && uv run --no-sync vllm serve ${MODEL_ROOT:-/path/to/models}/${model_name} \
         --served-model-name ${model_name} \
         --host 0.0.0.0 \
         --port ${ports[$i]} \
@@ -24,7 +24,7 @@ for i in ${!gpus[@]}; do
         --dtype bfloat16 \
         --tensor-parallel-size ${gpu_count} \
         --gpu-memory-utilization "${GPU_MEM_UTIL}" \
-        --api-key your_vllm_key &
+        --api-key ${VLLM_API_KEY:-your_vllm_key} &
 done
 
 wait
